@@ -57,6 +57,7 @@ import java.util.regex.Pattern;
 final class Viewer {
     private static final int CLIPBOARD_LIMIT = 256 * 1024;
     private static final int MAX_VIEWER_SCRIPT = 1024 * 1024;
+    private static final int MAX_LOCALE_PACK = 128 * 1024;
     private static final Pattern LOCALE = Pattern.compile(
             "https://dl\\.tailremote\\.com/i18n/(de|es|fr|ja|ko|pt|zh-Hans|zh-Hant)\\.json(?:\\?v=[a-zA-Z0-9._%+-]+)?");
     private static final String TOUCH_CONTROLS_SCRIPT = """
@@ -354,23 +355,52 @@ final class Viewer {
             if (type == null) return null;
             String mime = type.split(";", 2)[0].trim().toLowerCase(java.util.Locale.ROOT);
             if (!mime.equals("text/javascript") && !mime.equals("application/javascript")) return null;
-            int length = conn.getContentLength();
-            if (length > MAX_VIEWER_SCRIPT) return null;
-            try (InputStream input = conn.getInputStream(); ByteArrayOutputStream data = new ByteArrayOutputStream(Math.max(length, 8192))) {
-                byte[] chunk = new byte[16384];
-                int count;
-                while ((count = input.read(chunk)) != -1) {
-                    if (closed || data.size() + count > MAX_VIEWER_SCRIPT) return null;
-                    data.write(chunk, 0, count);
-                }
-                byte[] source = data.toByteArray();
-                byte[] patched = Core.fasterTouchScroll(source);
-                var headers = new HashMap<String, String>();
-                headers.put("Cache-Control", "no-store");
-                headers.put("X-Content-Type-Options", "nosniff");
-                return new WebResourceResponse(mime, "UTF-8", 200, "OK", headers,
-                        new ByteArrayInputStream(patched == null ? source : patched));
+            byte[] source = readViewerResource(conn, MAX_VIEWER_SCRIPT);
+            if (source == null) return null;
+            byte[] patched = Core.fasterTouchScroll(source);
+            var headers = new HashMap<String, String>();
+            headers.put("Cache-Control", "no-store");
+            headers.put("X-Content-Type-Options", "nosniff");
+            return new WebResourceResponse(mime, "UTF-8", 200, "OK", headers,
+                    new ByteArrayInputStream(patched == null ? source : patched));
+        } catch (IOException | RuntimeException e) {
+            return null;
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    private byte[] readViewerResource(HttpURLConnection conn, int limit) throws IOException {
+        int length = conn.getContentLength();
+        if (length > limit) return null;
+        try (InputStream input = conn.getInputStream();
+             ByteArrayOutputStream data = new ByteArrayOutputStream(Math.max(length, 8192))) {
+            byte[] chunk = new byte[16384];
+            int count;
+            while ((count = input.read(chunk)) != -1) {
+                if (closed || data.size() + count > limit) return null;
+                data.write(chunk, 0, count);
             }
+            return data.toByteArray();
+        }
+    }
+
+    private WebResourceResponse loadViewerLocale(String url) {
+        // The caller matches the exact upstream HTTPS locale endpoint. Host credentials are scoped to the viewer origin.
+        HttpURLConnection conn = null;
+        try {
+            conn = (HttpURLConnection) new URL(url).openConnection();
+            conn.setInstanceFollowRedirects(false);
+            conn.setConnectTimeout(2500);
+            conn.setReadTimeout(3500);
+            if (conn.getResponseCode() != 200) return null;
+            byte[] data = readViewerResource(conn, MAX_LOCALE_PACK);
+            if (data == null) return null;
+            Map<String, String> headers = new HashMap<>();
+            headers.put("Access-Control-Allow-Origin", origin);
+            headers.put("X-Content-Type-Options", "nosniff");
+            return new WebResourceResponse("application/json", "UTF-8", 200, "OK", headers,
+                    new ByteArrayInputStream(data));
         } catch (IOException | RuntimeException e) {
             return null;
         } finally {
@@ -413,13 +443,8 @@ final class Viewer {
             }
             var locale = LOCALE.matcher(url);
             if (!request.isForMainFrame() && "GET".equals(request.getMethod()) && locale.matches()) {
-                try {
-                    InputStream pack = activity.getAssets().open("viewer-i18n/" + locale.group(1) + ".json");
-                    Map<String, String> headers = new HashMap<>();
-                    headers.put("Access-Control-Allow-Origin", origin);
-                    headers.put("X-Content-Type-Options", "nosniff");
-                    return new WebResourceResponse("application/json", "UTF-8", 200, "OK", headers, pack);
-                } catch (IOException ignored) {}
+                WebResourceResponse pack = loadViewerLocale(url);
+                if (pack != null) return pack;
             }
             return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", Collections.emptyMap(),
                     new ByteArrayInputStream(new byte[0]));

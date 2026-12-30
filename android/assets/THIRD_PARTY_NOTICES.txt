@@ -1,6 +1,6 @@
 TailRemote Android third-party notices
 
-TailRemote logo and viewer locale data: Lewis Orton and contributors, AGPL-3.0.
+The separately served TailRemote host, web viewer and locale data are from Lewis Orton and contributors under AGPL-3.0.
 https://github.com/LewisOrton/tailremote/tree/aeb64bb4d9c464598ba08d858b5579ca5a609117
 
 Rust standard library and compiler runtime: Rust Project Developers, MIT or Apache-2.0.

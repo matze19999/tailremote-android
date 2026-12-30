@@ -57,4 +57,8 @@ Der Build liegt standardmäßig unter `build/TailRemote.apk`. Mit `-BuildDir` un
 
 ## Lizenz und Referenz
 
-AGPL-3.0. Das TailRemote-Symbol und die mitgelieferten Viewer-Übersetzungen stammen aus dem öffentlichen Upstream-Projekt von Lewis Orton. Referenz für die Host-Kompatibilität ist [TailRemote `aeb64bb`](https://github.com/LewisOrton/tailremote/commit/aeb64bb4d9c464598ba08d858b5579ca5a609117). Diese Android-App ist ein eigenständiger Build.
+Der eigenständige Android-Client und sein App-Symbol stehen ab Version 1.0.3 unter der [MIT-Lizenz](LICENSE). Die Lizenzen der eingebundenen Rust-Abhängigkeiten stehen in den [Drittlizenzhinweisen](android/assets/THIRD_PARTY_NOTICES.txt).
+
+Der TailRemote-Host, der von ihm gelieferte Web-Viewer und dessen Übersetzungen stammen von Lewis Orton und den Upstream-Mitwirkenden und stehen weiterhin unter GNU AGPL-3.0. Der Client lädt Viewer-Übersetzungen bei Bedarf vom offiziellen TailRemote-CDN. Referenz für die Host-Kompatibilität. [TailRemote `aeb64bb`](https://github.com/LewisOrton/tailremote/commit/aeb64bb4d9c464598ba08d858b5579ca5a609117)
+
+Das historische Release `v1.0.2` enthält noch Upstream-Ressourcen und behält seinen bisherigen AGPL-3.0-Lizenzstand.

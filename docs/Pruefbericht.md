@@ -1,12 +1,12 @@
-# TailRemote für Android 1.0.2
+# TailRemote für Android 1.0.3
 
 ## APK
 
 - Paket `org.tailremote.android`, Android 8.0 oder neuer, Ziel-SDK 36.
-- Architekturen `arm64-v8a` und `x86_64`. APK-Größe 2.172.466 Byte.
+- Architekturen `arm64-v8a` und `x86_64`. APK-Größe 2.139.114 Byte.
 - APK-Signatur v2 und v3 mit `apksigner` verifiziert. Der lokale Build-Schlüssel ist vom offiziellen TailRemote-Signaturschlüssel unabhängig.
 - `zipalign` und die ELF-Programmheader bestätigen die 16-KiB-Ausrichtung beider nativer Bibliotheken. Der verwendete Emulator lief mit 4-KiB-Speicherseiten. [Android-Anforderungen für 16-KiB-Speicherseiten](https://developer.android.com/guide/practices/page-sizes)
-- SHA-256 der APK `c87b43bc8f890c71fb5d79dce5f57aee4649f0999927dff464382c972e7a0427`.
+- SHA-256 der APK `5b9c9958df9e5b54b15f6e263589769da93a0fee4feee259f29b7075a0ececca`.
 
 ## Prüfungen
 
@@ -14,6 +14,7 @@
 | --- | --- |
 | Rust | Acht Tests bestanden. Clippy ohne Warnungen. |
 | Android | Signierte APK auf dem x86_64-Emulator mit Android 16 installiert und gestartet. |
+| Lizenzprüfung | MIT-Lizenz für den Android-Client und sein neues App-Symbol. Die APK enthält die Drittlizenzhinweise. Die früher gebündelten Upstream-Übersetzungen und das Upstream-Symbol sind aus dem Paket entfernt. |
 | Sitzungsleiste | Virtuelle Maus über die obere Leiste ein- und ausgeblendet. Die Auswahl blieb beim Neuladen erhalten. Die obere Tastaturtaste öffnete und schloss die Android-Bildschirmtastatur für die Sitzung. |
 | Zwei-Finger-Scrollen | Eine Geste über 30 × 40 CSS-Pixel erzeugte 90 × 120 Scroll-Einheiten im ausgelieferten und im modularen TailRemote-Viewer. Pinch-Zoom erzeugte kein Scrollsignal. Das normale Mausrad behielt seine ursprünglichen Scrollwerte. Der Nachlauf wurde per Rust-Test geprüft. |
 | QR und Anmeldung | TailRemote-Pairingcode als Bild über Android-Dateiauswahl erkannt. HTTP-Zustimmung angezeigt. Host nahm den Pairingcode an. |

@@ -57,7 +57,7 @@
     <string name="clear_logins">Gespeicherte Anmeldungen löschen</string>
     <string name="clear_logins_body">Löscht Viewer-Cookies sowie Sprach- und Stream-Einstellungen für alle Hosts. Die Geräteliste bleibt erhalten.</string>
     <string name="cleared">Viewer-Daten gelöscht.</string>
-    <string name="version">TailRemote für Android · 1.0.2</string>
+    <string name="version">TailRemote für Android · 1.0.3</string>
     <string name="connection_error">TailRemote-Viewer konnte nicht geöffnet werden</string>
     <string name="network_error">Prüfe die Host-Adresse und die Erreichbarkeit über LAN oder Tailnet.</string>
     <string name="certificate_error">Android konnte das HTTPS-Zertifikat des Hosts nicht prüfen. Prüfe Hostname, Zertifikat und Gerätezeit.</string>

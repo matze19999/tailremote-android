@@ -57,7 +57,7 @@
     <string name="clear_logins">Clear saved sign-ins</string>
     <string name="clear_logins_body">This clears viewer cookies, language and stream preferences for all hosts. Your device list is kept.</string>
     <string name="cleared">Viewer data cleared.</string>
-    <string name="version">TailRemote for Android · 1.0.2</string>
+    <string name="version">TailRemote for Android · 1.0.3</string>
     <string name="connection_error">Could not open the TailRemote viewer</string>
     <string name="network_error">Check the host address and whether your device can reach it over the LAN or tailnet.</string>
     <string name="certificate_error">Android could not verify the host’s HTTPS certificate. Check the hostname, certificate and device clock.</string>

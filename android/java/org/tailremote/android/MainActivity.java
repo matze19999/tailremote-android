@@ -233,7 +233,7 @@ public final class MainActivity extends Activity {
 
         LinearLayout header = row();
         ImageView logo = new ImageView(this);
-        logo.setImageResource(R.mipmap.ic_launcher);
+        logo.setImageResource(R.drawable.ic_launcher);
         header.addView(logo, dp(42), dp(42));
         gap(header, 10);
         header.addView(label("TailRemote", 23, INK, true), new LinearLayout.LayoutParams(0, -2, 1));
