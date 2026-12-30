@@ -1,0 +1,4 @@
+/target/
+/build/
+*.p12
+*.jks

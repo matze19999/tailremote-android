@@ -1,0 +1,6 @@
+<network-security-config>
+    <!-- Upstream Direct Mode requires HTTP. Rust validates and gates each direct origin. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors><certificates src="system" /></trust-anchors>
+    </base-config>
+</network-security-config>
